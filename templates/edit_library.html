@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Library</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+width:500px;
+border-radius:10px;
+box-shadow:0 0 15px gray;
+}
+
+h1{
+text-align:center;
+color:#1e3c72;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:15px 0;
+border:1px solid lightgray;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+a{
+display:block;
+text-align:center;
+margin-top:20px;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Library</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="book_name"
+value="{{book['book_name']}}"
+required>
+
+<input
+type="date"
+name="issue_date"
+value="{{book['issue_date']}}"
+required>
+
+<input
+type="date"
+name="return_date"
+value="{{book['return_date']}}"
+required>
+
+<button type="submit">
+Update Book
+</button>
+
+</form>
+
+<a href="/library">
+Back to Library
+</a>
+
+</div>
+
+</body>
+</html>

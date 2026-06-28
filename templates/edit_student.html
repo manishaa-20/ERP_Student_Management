@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:35px;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(0,0,0,0.15);
+        }
+
+        h1{
+            text-align:center;
+            color:#1e3c72;
+            margin-bottom:30px;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#333;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#1e3c72;
+            box-shadow:0 0 5px rgba(30,60,114,0.3);
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            background:#1e3c72;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#2a5298;
+        }
+
+        .back-btn{
+            display:block;
+            text-align:center;
+            margin-top:20px;
+            text-decoration:none;
+            color:#1e3c72;
+            font-weight:bold;
+        }
+
+        .back-btn:hover{
+            color:#2a5298;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Student</h1>
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Student Name</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ student.name }}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Department</label>
+            <input
+                type="text"
+                name="department"
+                value="{{ student.department }}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Year</label>
+            <input
+                type="text"
+                name="year"
+                value="{{ student.year }}"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input
+                type="email"
+                name="email"
+                value="{{ student.email }}"
+                required>
+        </div>
+
+        <button type="submit">
+            Update Student
+        </button>
+
+    </form>
+
+    <a href="/students" class="back-btn">
+        ← Back to Student Management
+    </a>
+
+</div>
+
+</body>
+</html>

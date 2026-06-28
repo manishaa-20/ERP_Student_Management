@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Marks Management</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+padding:30px;
+}
+
+h1{
+color:#1e3c72;
+margin-bottom:20px;
+font-size:50px;
+}
+
+.form{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px lightgray;
+margin-bottom:30px;
+}
+
+input,select{
+padding:10px;
+margin:10px;
+width:180px;
+border:1px solid lightgray;
+border-radius:5px;
+}
+
+button{
+padding:10px 20px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2a5298;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+box-shadow:0 0 10px lightgray;
+}
+
+th{
+background:#1e3c72;
+color:white;
+padding:15px;
+}
+
+td{
+padding:12px;
+text-align:center;
+border:1px solid lightgray;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.gradeA{
+background:green;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+}
+
+.gradeB{
+background:blue;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+}
+
+.gradeC{
+background:orange;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+}
+
+.gradeF{
+background:red;
+color:white;
+padding:5px 10px;
+border-radius:5px;
+}
+
+.edit{
+background:green;
+color:white;
+padding:5px 10px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.delete{
+background:red;
+color:white;
+padding:5px 10px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.back{
+background:black;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Marks Management</h1>
+
+<div class="form">
+
+<form action="/add_marks" method="POST">
+
+<select name="student_id" required>
+
+<option value="">
+Select Student
+</option>
+
+{% for s in students %}
+
+<option value="{{s[0]}}">
+{{s[1]}}
+</option>
+
+{% endfor %}
+
+</select>
+
+<input
+type="text"
+name="subject"
+placeholder="Subject"
+required>
+
+<input
+type="number"
+name="internal"
+placeholder="Internal Marks"
+required>
+
+<input
+type="number"
+name="external"
+placeholder="External Marks"
+required>
+
+<button type="submit">
+Add Marks
+</button>
+
+</form>
+
+</div>
+
+<table>
+
+<tr>
+
+<th>ID</th>
+<th>Student</th>
+<th>Subject</th>
+<th>Internal</th>
+<th>External</th>
+<th>Total</th>
+<th>Grade</th>
+<th>Action</th>
+
+</tr>
+
+{% for m in marks %}
+
+<tr>
+
+<td>{{m[0]}}</td>
+<td>{{m[1]}}</td>
+<td>{{m[2]}}</td>
+<td>{{m[3]}}</td>
+<td>{{m[4]}}</td>
+<td>{{m[5]}}</td>
+
+<td>
+
+{% if m[6]=='A' %}
+
+<span class="gradeA">
+A
+</span>
+
+{% elif m[6]=='B' %}
+
+<span class="gradeB">
+B
+</span>
+
+{% elif m[6]=='C' %}
+
+<span class="gradeC">
+C
+</span>
+
+{% else %}
+
+<span class="gradeF">
+F
+</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+<a
+class="edit"
+href="/edit_marks/{{m[0]}}">
+Edit
+</a>
+
+&nbsp;
+
+<a
+class="delete"
+href="/delete_marks/{{m[0]}}">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<a class="back" href="/dashboard">
+Back to Dashboard
+</a>
+
+</body>
+</html>

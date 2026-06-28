@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Faculty</title>
+<style>
+body{
+    font-family:Arial;
+    background:#f0f2f5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:40px;
+    width:450px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    color:#1e3c72;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#1e3c72;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+a{
+    display:block;
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Faculty</h1>
+
+<form method="POST">
+
+<input type="text"
+name="name"
+value="{{ faculty.name }}"
+required>
+
+<input type="text"
+name="department"
+value="{{ faculty.department }}"
+required>
+
+<input type="email"
+name="email"
+value="{{ faculty.email }}"
+required>
+
+<button type="submit">
+Update Faculty
+</button>
+
+</form>
+
+<a href="/faculty">
+← Back to Faculty
+</a>
+
+</div>
+
+</body>
+</html>

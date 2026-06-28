@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Edit Fee</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#f5f5f5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:white;
+padding:40px;
+width:500px;
+border-radius:15px;
+box-shadow:0 0 20px lightgray;
+}
+
+h1{
+text-align:center;
+color:#1e3c72;
+margin-bottom:30px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+width:100%;
+padding:15px;
+background:#1e3c72;
+color:white;
+border:none;
+border-radius:5px;
+margin-top:25px;
+font-size:16px;
+}
+
+.back{
+display:block;
+text-align:center;
+margin-top:20px;
+text-decoration:none;
+font-weight:bold;
+color:#1e3c72;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Edit Fee</h1>
+
+<form method="POST">
+
+<label>Total Fee</label>
+
+<input
+type="number"
+name="amount"
+value="{{fee['amount']}}"
+required>
+
+<label>Paid Fee</label>
+
+<input
+type="number"
+name="paid"
+value="{{fee['paid']}}"
+required>
+
+<button type="submit">
+Update Fee
+</button>
+
+</form>
+
+<a class="back" href="/fees">
+← Back to Fees
+</a>
+
+</div>
+
+</body>
+
+</html>
